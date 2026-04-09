@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiến Thức Tổng Hợp</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F7F5F0;
+    --bg-card: #FFFFFF;
+    --bg-surface: #EFEDE7;
+    --text-primary: #1A1A18;
+    --text-secondary: #6B6860;
+    --text-muted: #9E9C96;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.15);
+    --finance: #185FA5;
+    --finance-light: #E6F1FB;
+    --eco: #854F0B;
+    --eco-light: #FAEEDA;
+    --stock: #7F77DD;
+    --stock-light: #EEEDFE;
+    --english: #1D9E75;
+    --english-light: #E1F5EE;
+    --virt: #D85A30;
+    --virt-light: #FAECE7;
+    --monitor: #3B6D11;
+    --monitor-light: #EAF3DE;
+    --proxmox: #534AB7;
+    --proxmox-light: #EEEDFE;
+    --proxmox-mid: #AFA9EC;
+    --cephs3: #0E7490;
+    --cephs3-light: #E0F2F7;
+    --cephs3-mid: #7ECEE0;
+  }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; font-size: 15px; line-height: 1.7; }
+
+  header { background: var(--text-primary); padding: 1.5rem 2.5rem; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--english); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; }
+  .logo span { color: #9FE1CB; }
+  .update-badge { font-size: 11px; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); }
+
+  nav { background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 0 2.5rem; display: flex; gap: 0; overflow-x: auto; }
+  .tab-btn { display: flex; align-items: center; gap: 8px; padding: 1rem 1.5rem; font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; font-weight: 500; color: var(--text-muted); background: none; border: none; border-bottom: 2.5px solid transparent; cursor: pointer; transition: color 0.2s, border-color 0.2s; white-space: nowrap; }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn[data-tab="finance"].active { border-color: var(--finance); color: var(--finance); }
+  .tab-btn[data-tab="eco"].active     { border-color: var(--eco);     color: var(--eco);     }
+  .tab-btn[data-tab="stock"].active   { border-color: var(--stock);   color: var(--stock);   }
+  .tab-btn[data-tab="english"].active { border-color: var(--english); color: var(--english); }
+  .tab-btn[data-tab="virt"].active    { border-color: var(--virt);    color: var(--virt);    }
+  .tab-btn[data-tab="monitor"].active { border-color: var(--monitor); color: var(--monitor); }
+  .tab-btn[data-tab="proxmox"].active { border-color: var(--proxmox); color: var(--proxmox); }
+  .tab-btn[data-tab="cephs3"].active  { border-color: var(--cephs3);  color: var(--cephs3);  }
+  .tab-icon { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+  .tab-btn[data-tab="finance"] .tab-icon { background: var(--finance-light); color: var(--finance); }
+  .tab-btn[data-tab="eco"]     .tab-icon { background: var(--eco-light);     color: var(--eco);     }
+  .tab-btn[data-tab="stock"]   .tab-icon { background: var(--stock-light);   color: var(--stock);   }
+  .tab-btn[data-tab="english"] .tab-icon { background: var(--english-light); color: var(--english); }
+  .tab-btn[data-tab="virt"]    .tab-icon { background: var(--virt-light);    color: var(--virt);    }
+  .tab-btn[data-tab="monitor"] .tab-icon { background: var(--monitor-light); color: var(--monitor); }
+  .tab-btn[data-tab="proxmox"] .tab-icon { background: var(--proxmox-light); color: var(--proxmox); }
+  .tab-btn[data-tab="cephs3"]  .tab-icon { background: var(--cephs3-light);  color: var(--cephs3);  }
+  .tab-count { font-size: 10px; background: var(--bg-surface); padding: 1px 6px; border-radius: 10px; color: var(--text-muted); }
+  .tab-btn.active .tab-count { background: currentColor; color: #fff; }
+
+  main { max-width: 860px; margin: 2rem auto; padding: 0 2rem; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .week-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 16px; }
+  .week-header { padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; transition: background 0.15s; }
+  .week-header:hover { background: var(--bg-surface); }
+  .week-header-left { display: flex; align-items: center; gap: 12px; }
+  .week-badge { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .week-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .week-goal { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.2s; }
+  .week-card.open .chevron { transform: rotate(180deg); }
+
+  .week-body { display: none; border-top: 1px solid var(--border); }
+  .week-card.open .week-body { display: block; }
+
+  .lesson { padding: 1.5rem; border-bottom: 1px solid var(--border); }
+  .lesson:last-child { border-bottom: none; }
+  .lesson-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .lesson-num { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 5px; }
+
+  .content-block { margin-bottom: 1rem; }
+  .content-block:last-child { margin-bottom: 0; }
+  .block-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+  .block-text { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
+
+  .term-grid { display: flex; flex-direction: column; gap: 8px; }
+  .term-item { background: var(--bg-surface); border-radius: 8px; padding: 0.75rem 1rem; border-left: 3px solid transparent; }
+  .term-name { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+  .term-def  { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+
+  .formula-box { background: var(--bg-surface); border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px; font-weight: 500; color: var(--text-primary); margin: 8px 0; font-family: 'Courier New', monospace; border-left: 3px solid transparent; }
+
+  .summary-box { border-radius: 10px; padding: 1rem 1.2rem; margin-top: 8px; }
+  .summary-box .summary-title { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+  .summary-box ol, .summary-box ul { padding-left: 1.4rem; }
+  .summary-box li { font-size: 12px; line-height: 1.9; }
+
+  /* Finance colors */
+  #finance .term-item   { border-left-color: var(--finance); }
+  #finance .formula-box { border-left-color: var(--finance); }
+  #finance .summary-box { background: var(--finance-light); color: #0C447C; }
+  #finance .lesson-num  { background: var(--finance-light); color: var(--finance); }
+  #finance .month-badge { background: var(--finance-light); color: var(--finance); }
+  #finance .part-badge  { background: var(--finance-light); color: var(--finance); }
+  #finance .doc-count-pill { background: var(--finance-light); color: var(--finance); }
+  #finance .month-card  { border-color: var(--border); }
+  #finance .month-card.open { border-color: var(--finance-mid, #B5D4F4); }
+
+  #eco .term-item   { border-left-color: var(--eco); }
+  #eco .formula-box { border-left-color: var(--eco); }
+  #eco .summary-box { background: var(--eco-light); color: #633806; }
+  #eco .lesson-num  { background: var(--eco-light); color: var(--eco); }
+  #eco .week-badge  { background: var(--eco-light); color: var(--eco); }
+
+  #stock .term-item   { border-left-color: var(--stock); }
+  #stock .formula-box { border-left-color: var(--stock); }
+  #stock .summary-box { background: var(--stock-light); color: #3C3489; }
+  #stock .lesson-num  { background: var(--stock-light); color: var(--stock); }
+  #stock .week-badge  { background: var(--stock-light); color: var(--stock); }
+
+  #english .term-item   { border-left-color: var(--english); }
+  #english .formula-box { border-left-color: var(--english); }
+  #english .summary-box { background: var(--english-light); color: #085041; }
+  #english .lesson-num  { background: var(--english-light); color: var(--english); }
+  #english .week-badge  { background: var(--english-light); color: var(--english); }
+
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 24px; }
+  .section-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+  .doc-count-pill { font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+
+  .empty { text-align: center; padding: 4rem 1rem; color: var(--text-muted); font-size: 14px; }
+  footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 3rem; }
+
+  /* ── LEVEL 1: MONTH CARD ── */
+  .month-card { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 20px; background: var(--bg-card); }
+  .month-header { padding: 1.2rem 1.5rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; transition: background 0.15s; }
+  .month-header:hover { background: var(--bg-surface); }
+  .month-header-left { display: flex; align-items: center; gap: 14px; }
+  .month-badge { width: 46px; height: 46px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; line-height: 1.2; }
+  .month-badge small { font-size: 9px; font-weight: 400; opacity: 0.75; letter-spacing: 0.5px; }
+  .month-title { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--text-primary); }
+  .month-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .month-chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.25s; }
+  .month-card.open > .month-header .month-chevron { transform: rotate(180deg); }
+  .month-body { display: none; border-top: 1px solid var(--border); padding: 1.25rem; background: var(--bg); }
+  .month-card.open > .month-body { display: block; }
+
+  /* ── LEVEL 2: PART CARD ── */
+  .part-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; background: var(--bg-card); }
+  .part-card:last-child { margin-bottom: 0; }
+  .part-header { padding: 0.9rem 1.2rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; transition: background 0.15s; }
+  .part-header:hover { background: var(--bg-surface); }
+  .part-header-left { display: flex; align-items: center; gap: 10px; }
+  .part-badge { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 6px; flex-shrink: 0; }
+  .part-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .part-goal { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .part-chevron { font-size: 11px; color: var(--text-muted); transition: transform 0.2s; }
+  .part-card.open > .part-header .part-chevron { transform: rotate(180deg); }
+  .part-body { display: none; border-top: 1px solid var(--border); }
+  .part-card.open > .part-body { display: block; }
+
+  /* ── CHEAT SHEET TABLE ── */
+  .cheat-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  .cheat-table th { background: var(--finance-light); color: var(--finance); font-weight: 600; padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--finance); white-space: nowrap; }
+  .cheat-table td { padding: 9px 10px; border-bottom: 0.5px solid var(--border); vertical-align: top; line-height: 1.55; color: var(--text-secondary); }
+  .cheat-table tr:last-child td { border-bottom: none; }
+  .cheat-table tr:hover td { background: var(--bg-surface); }
+  .cheat-table td:first-child { font-weight: 700; color: var(--finance); white-space: nowrap; }
+  .cheat-table td:nth-child(3) { font-family: 'Courier New', monospace; font-size: 11px; color: var(--text-primary); }
+  .cheat-table td:last-child { color: var(--text-primary); font-weight: 500; }
+  .cheat-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+
+  /* ── LEVEL 3: LESSON (unchanged) ── */
+
+  /* ── VIRT & MONITOR COLORS ── */
+  #virt .term-item    { border-left-color: var(--virt); }
+  #virt .formula-box  { border-left-color: var(--virt); }
+  #virt .summary-box  { background: var(--virt-light); color: #711b0c; }
+  #virt .lesson-num   { background: var(--virt-light); color: var(--virt); }
+  #virt .month-badge  { background: var(--virt-light); color: var(--virt); }
+  #virt .part-badge   { background: var(--virt-light); color: var(--virt); }
+  #virt .doc-count-pill { background: var(--virt-light); color: var(--virt); }
+  #monitor .term-item    { border-left-color: var(--monitor); }
+  #monitor .summary-box  { background: var(--monitor-light); color: #27500a; }
+  #monitor .lesson-num   { background: var(--monitor-light); color: var(--monitor); }
+  #monitor .doc-count-pill { background: var(--monitor-light); color: var(--monitor); }
+
+  /* ── PROXMOX 2-COLUMN LAYOUT ── */
+  .px-layout { display: flex; gap: 0; min-height: calc(100vh - 130px); }
+
+  /* LEFT SIDEBAR – Mục lục */
+  .px-sidebar {
+    width: 280px; flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto; background: var(--bg-card);
+    display: flex; flex-direction: column;
+    position: sticky; top: 0; height: calc(100vh - 130px);
+  }
+  .px-sidebar-search {
+    padding: 10px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+  }
+  .px-sidebar-search input {
+    width: 100%; padding: 6px 10px; border: 1px solid var(--border);
+    border-radius: 7px; font-size: 12px; background: var(--bg-surface);
+    color: var(--text-primary);
+  }
+  .px-sidebar-search input:focus { outline: none; border-color: var(--proxmox); }
+  .px-toc { flex: 1; overflow-y: auto; padding: 8px 0; }
+
+  .px-chapter { }
+  .px-chapter-hdr {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 12px; cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    transition: background 0.12s; user-select: none;
+  }
+  .px-chapter-hdr:hover { background: var(--bg-surface); color: var(--text-primary); }
+  .px-chapter-hdr.active { color: var(--proxmox); background: var(--proxmox-light); }
+  .px-chnum {
+    width: 20px; height: 20px; border-radius: 5px;
+    background: var(--bg-surface); color: var(--text-muted);
+    font-size: 10px; font-weight: 700; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .px-chapter-hdr.active .px-chnum { background: var(--proxmox); color: #fff; }
+  .px-ch-arrow { font-size: 9px; color: var(--text-muted); transition: transform 0.18s; margin-left: auto; }
+  .px-chapter.collapsed .px-ch-arrow { transform: rotate(-90deg); }
+  .px-chapter.collapsed .px-items { display: none; }
+  .px-items { padding: 0 0 4px 0; }
+  .px-item {
+    display: flex; align-items: flex-start; gap: 6px;
+    padding: 5px 12px 5px 36px; cursor: pointer;
+    font-size: 11.5px; color: var(--text-muted);
+    transition: background 0.12s, color 0.12s; line-height: 1.4;
+    border-left: 2px solid transparent;
+  }
+  .px-item:hover { background: var(--bg-surface); color: var(--text-secondary); }
+  .px-item.active {
+    color: var(--proxmox); background: var(--proxmox-light);
+    border-left-color: var(--proxmox); font-weight: 500;
+  }
+  .px-item-sub { padding-left: 52px; font-size: 11px; }
+  .px-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; margin-top: 5px; }
+  .px-item.active .px-dot { background: var(--proxmox); }
+  .px-soon-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); flex-shrink: 0; margin-top: 5px; }
+
+  /* RIGHT CONTENT */
+  .px-content {
+    flex: 1; overflow-y: visible; overflow-x: visible; background: var(--bg);
+    padding: 0; min-width: 0;
+  }
+  .px-article {
+    max-width: 900px; margin: 0 auto; padding: 2rem 2.5rem 3rem;
+  }
+  .px-article-header {
+    padding-bottom: 1rem; margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--proxmox-light);
+  }
+  .px-chap-label {
+    font-size: 11px; font-weight: 600; color: var(--proxmox);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+  }
+  .px-article-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--text-primary); line-height: 1.3;
+  }
+  .px-article-body { font-size: 14px; color: var(--text-secondary); line-height: 1.85; overflow-wrap: break-word; word-break: break-word; }
+  .px-article-body img { max-width: 100%; height: auto; }
+  .px-article-body h2 {
+    font-size: 16px; font-weight: 600; color: var(--text-primary);
+    margin: 1.5rem 0 0.6rem; padding-left: 10px;
+    border-left: 3px solid var(--proxmox);
+  }
+  .px-article-body h3 {
+    font-size: 14px; font-weight: 600; color: var(--text-primary);
+    margin: 1.2rem 0 0.4rem;
+  }
+  .px-article-body p { margin-bottom: 0.9rem; }
+  .px-article-body ul { padding-left: 1.4rem; margin-bottom: 0.9rem; }
+  .px-article-body li { margin-bottom: 0.5rem; }
+  .px-article-body strong { color: var(--text-primary); font-weight: 600; }
+  .px-feature-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 1rem 0;
+  }
+  .px-feature-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.9rem 1rem;
+    border-top: 3px solid var(--proxmox-light);
+  }
+  .px-feature-card.accent { border-top-color: var(--proxmox); }
+  .px-feature-title { font-size: 13px; font-weight: 600; color: var(--proxmox); margin-bottom: 5px; }
+  .px-feature-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  .px-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 60%; color: var(--text-muted); font-size: 14px; text-align: center; gap: 10px;
+  }
+  .px-empty-icon { font-size: 36px; opacity: 0.25; }
+
+  .px-code-block {
+    background: #1e1e2e; border-radius: 10px; overflow: hidden;
+    margin: 0.8rem 0; border: 1px solid rgba(255,255,255,0.08);
+    width: 100%;
+  }
+  .px-code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; background: rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .px-code-lang { font-size: 11px; color: #89b4fa; font-weight: 600; letter-spacing: 0.5px; }
+  .px-code-copy {
+    font-size: 11px; color: #a6adc8; background: rgba(255,255,255,0.08);
+    border: none; padding: 3px 9px; border-radius: 5px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .px-code-copy:hover { background: rgba(255,255,255,0.15); color: #cdd6f4; }
+  .px-code-body {
+    padding: 14px 16px; overflow-x: visible;
+  }
+  .px-code-body code {
+    font-family: 'Courier New', Consolas, monospace;
+    font-size: 12.5px; line-height: 1.75; color: #cdd6f4;
+    white-space: pre-wrap; word-break: break-all; display: block;
+  }
+  .px-code-body code .cmd  { color: #89dceb; }
+  .px-code-body code .path { color: #a6e3a1; }
+  .px-code-body code .val  { color: #fab387; }
+  .px-code-body code .cmt  { color: #6c7086; font-style: italic; }
+
+  .px-step-list { display: flex; flex-direction: column; gap: 1.2rem; margin: 1rem 0; }
+  .px-step {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .px-step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--proxmox); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .px-step-content { flex: 1; }
+  .px-step-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .px-step-desc  { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 8px; }
+  .px-info-box {
+    background: var(--proxmox-light); border-left: 3px solid var(--proxmox);
+    border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin: 0.8rem 0;
+    font-size: 13px; color: #3c3489; line-height: 1.6;
+  }
+  .px-info-box strong { color: var(--proxmox); }
+  .px-warn-box {
+    background: #FAEEDA; border-left: 3px solid #854F0B;
+    border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin: 0.8rem 0;
+    font-size: 13px; color: #633806; line-height: 1.6;
+  }
+
+  .px-nav-btns {
+    display: flex; justify-content: space-between; margin-top: 2rem;
+    padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .px-nav-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 12px; cursor: pointer;
+    background: var(--bg-card); color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .px-nav-btn:hover { border-color: var(--proxmox); color: var(--proxmox); }
+  .px-nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+  @media (max-width: 768px) {
+    .px-layout { flex-direction: column; min-height: auto; }
+    .px-sidebar { width: 100%; height: 240px; border-right: none; border-bottom: 1px solid var(--border); position: static; }
+    .px-article { padding: 1.2rem 1rem 2rem; }
+    .px-feature-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── PROXMOX COLORS ── */
+  #proxmox .doc-count-pill { background: var(--proxmox-light); color: var(--proxmox); }
+  #proxmox .section-head { margin-bottom: 0; padding-bottom: 0.75rem; }
+
+  /* ── CEPH-S3 COLORS ── */
+  #cephs3 .doc-count-pill { background: var(--cephs3-light); color: var(--cephs3); }
+  #cephs3 .section-head   { margin-bottom: 0; padding-bottom: 0.75rem; }
+  #cephs3 .px-chap-label  { color: var(--cephs3); }
+  #cephs3 .px-article-header { border-bottom-color: var(--cephs3-light); }
+  #cephs3 .px-article-body h2 { border-left-color: var(--cephs3); }
+  #cephs3 .px-info-box  { background: var(--cephs3-light); border-left-color: var(--cephs3); color: #064e62; }
+  #cephs3 .px-info-box strong { color: var(--cephs3); }
+  #cephs3 .px-step-num  { background: var(--cephs3); }
+  #cephs3 .px-nav-btn:hover { border-color: var(--cephs3); color: var(--cephs3); }
+  #cephs3 .px-feature-card.accent { border-top-color: var(--cephs3); }
+  #cephs3 .px-feature-title { color: var(--cephs3); }
+  #cephs3 .px-sidebar-search input:focus { border-color: var(--cephs3); }
+  #cephs3 .px-chapter-hdr.active { color: var(--cephs3) !important; background: var(--cephs3-light) !important; }
+  #cephs3 .px-chapter-hdr.active .px-chnum { background: var(--cephs3) !important; color: #fff !important; }
+  #cephs3 .px-item.active  { color: var(--cephs3) !important; background: var(--cephs3-light) !important; border-left-color: var(--cephs3) !important; }
+  #cephs3 .px-item.active .px-dot { background: var(--cephs3) !important; }
+
+  /* ── ECO 2-COLUMN LAYOUT ── */
+  .eco-layout { display: flex; gap: 0; min-height: calc(100vh - 130px); }
+  .eco-sidebar {
+    width: 280px; flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto; background: var(--bg-card);
+    display: flex; flex-direction: column;
+    position: sticky; top: 0; height: calc(100vh - 130px);
+  }
+  .eco-sidebar-search { padding: 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .eco-sidebar-search input {
+    width: 100%; padding: 6px 10px; border: 1px solid var(--border);
+    border-radius: 7px; font-size: 12px; background: var(--bg-surface); color: var(--text-primary);
+  }
+  .eco-sidebar-search input:focus { outline: none; border-color: var(--eco); }
+  .eco-toc { flex: 1; overflow-y: auto; padding: 8px 0; }
+
+  .eco-chapter { }
+  .eco-chapter-hdr {
+    display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+    cursor: pointer; font-size: 12px; font-weight: 700; color: var(--text-secondary);
+    transition: background 0.12s; user-select: none;
+  }
+  .eco-chapter-hdr:hover { background: var(--bg-surface); color: var(--text-primary); }
+  .eco-chapter-hdr.active { color: var(--eco); background: var(--eco-light); }
+  .eco-chnum {
+    width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+    background: var(--bg-surface); color: var(--text-muted);
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  .eco-chapter-hdr.active .eco-chnum { background: var(--eco); color: #fff; }
+  .eco-ch-arrow { font-size: 9px; color: var(--text-muted); transition: transform 0.18s; margin-left: auto; }
+  .eco-chapter.collapsed .eco-ch-arrow { transform: rotate(-90deg); }
+  .eco-chapter.collapsed .eco-items { display: none; }
+  .eco-items { padding: 0 0 4px 0; }
+  .eco-item {
+    display: flex; align-items: flex-start; gap: 6px;
+    padding: 5px 12px 5px 36px; cursor: pointer;
+    font-size: 11.5px; color: var(--text-muted);
+    transition: background 0.12s, color 0.12s; line-height: 1.4;
+    border-left: 2px solid transparent;
+  }
+  .eco-item:hover { background: var(--bg-surface); color: var(--text-secondary); }
+  .eco-item.active { color: var(--eco); background: var(--eco-light); border-left-color: var(--eco); font-weight: 500; }
+  .eco-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); flex-shrink: 0; margin-top: 5px; }
+  .eco-item.active .eco-dot { background: var(--eco); }
+  .eco-item-parent { font-weight: 600; color: var(--text-secondary); font-size: 12px; }
+  .eco-item-parent.active { color: var(--eco); }
+  .eco-sub { padding-left: 52px !important; font-size: 11px !important; }
+  .eco-subitems { display: block; }
+
+  .eco-content { flex: 1; overflow-y: visible; background: var(--bg); padding: 0; min-width: 0; }
+  .eco-article { max-width: 900px; margin: 0 auto; padding: 2rem 2.5rem 3rem; display: none; }
+  .eco-article-header { padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--eco-light); }
+  .eco-chap-label { font-size: 11px; font-weight: 600; color: var(--eco); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .eco-article-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-primary); line-height: 1.3; }
+  .eco-empty { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:400px; color:var(--text-muted); font-size:14px; text-align:center; gap:10px; }
+  .eco-nav-btns { display:flex; justify-content:space-between; margin-top:2rem; padding-top:1rem; border-top:1px solid var(--border); }
+  .eco-nav-btn { display:flex; align-items:center; gap:6px; padding:7px 14px; border:1px solid var(--border); border-radius:8px; font-size:12px; cursor:pointer; background:var(--bg-card); color:var(--text-secondary); transition:all 0.15s; }
+  .eco-nav-btn:hover { border-color:var(--eco); color:var(--eco); }
+  .eco-nav-btn:disabled { opacity:0.35; cursor:default; }
+
+  #eco .section-head { margin-bottom: 0; padding: 1rem 1.5rem 0.75rem; }
+  #eco .doc-count-pill { background: var(--eco-light); color: var(--eco); }
+
+  @media (max-width: 768px) {
+    .eco-layout { flex-direction: column; min-height: auto; }
+    .eco-sidebar { width: 100%; height: 240px; border-right: none; border-bottom: 1px solid var(--border); position: static; }
+  }
+  .fn-layout { display: flex; gap: 0; min-height: calc(100vh - 130px); }
+  .fn-sidebar {
+    width: 280px; flex-shrink: 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto; background: var(--bg-card);
+    display: flex; flex-direction: column;
+    position: sticky; top: 0; height: calc(100vh - 130px);
+  }
+  .fn-sidebar-search { padding: 10px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .fn-sidebar-search input {
+    width: 100%; padding: 6px 10px; border: 1px solid var(--border);
+    border-radius: 7px; font-size: 12px; background: var(--bg-surface); color: var(--text-primary);
+  }
+  .fn-sidebar-search input:focus { outline: none; border-color: var(--finance); }
+  .fn-toc { flex: 1; overflow-y: auto; padding: 8px 0; }
+
+  /* Finance TOC month groups */
+  .fn-month { }
+  .fn-month-hdr {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 12px; cursor: pointer;
+    font-size: 12px; font-weight: 700; color: var(--text-secondary);
+    transition: background 0.12s; user-select: none;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+  .fn-month-hdr:hover { background: var(--bg-surface); color: var(--text-primary); }
+  .fn-month-badge {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--finance-light); color: var(--finance);
+    font-size: 10px; font-weight: 700; display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .fn-month-arrow { font-size: 9px; color: var(--text-muted); transition: transform 0.18s; margin-left: auto; }
+  .fn-month.collapsed .fn-month-arrow { transform: rotate(-90deg); }
+  .fn-month.collapsed .fn-parts { display: none; }
+  .fn-parts { padding: 0 0 4px 0; }
+
+  .fn-part-hdr {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 12px 5px 32px; cursor: pointer;
+    font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    transition: background 0.12s; user-select: none;
+    border-left: 2px solid transparent;
+  }
+  .fn-part-hdr:hover { background: var(--bg-surface); color: var(--text-secondary); }
+  .fn-part-hdr.active { color: var(--finance); background: var(--finance-light); border-left-color: var(--finance); }
+  .fn-part-arrow { font-size: 9px; color: var(--text-muted); transition: transform 0.18s; margin-left: auto; }
+  .fn-part.collapsed .fn-part-arrow { transform: rotate(-90deg); }
+  .fn-part.collapsed .fn-items { display: none; }
+  .fn-items { padding: 0 0 2px 0; }
+
+  .fn-item {
+    display: flex; align-items: flex-start; gap: 6px;
+    padding: 4px 12px 4px 48px; cursor: pointer;
+    font-size: 11px; color: var(--text-muted);
+    transition: background 0.12s, color 0.12s; line-height: 1.4;
+    border-left: 2px solid transparent;
+  }
+  .fn-item:hover { background: var(--bg-surface); color: var(--text-secondary); }
+  .fn-item.active { color: var(--finance); background: var(--finance-light); border-left-color: var(--finance); font-weight: 500; }
+  .fn-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; margin-top: 4px; }
+  .fn-item.active .fn-dot { background: var(--finance); }
+
+  /* Finance content area */
+  .fn-content { flex: 1; overflow-y: visible; background: var(--bg); padding: 0; min-width: 0; }
+
+  /* Finance article styles — reuse px-article */
+  .fn-article { max-width: 900px; margin: 0 auto; padding: 2rem 2.5rem 3rem; display: none; }
+  .fn-article-header { padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--finance-light); }
+  .fn-chap-label { font-size: 11px; font-weight: 600; color: var(--finance); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .fn-article-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--text-primary); line-height: 1.3; }
+
+  /* Finance uses same month/part/lesson structure but shown in right panel */
+  .fn-article .month-card { border-left-color: var(--finance); }
+  .fn-article .month-badge { background: var(--finance-light); color: var(--finance); }
+  .fn-article .part-badge { background: var(--finance-light); color: var(--finance); }
+  .fn-article .lesson-num { background: var(--finance-light); color: var(--finance); }
+  .fn-article .term-item { border-left-color: var(--finance); }
+  .fn-article .formula-box { border-left-color: var(--finance); }
+  .fn-article .summary-box { background: var(--finance-light); color: #0C447C; }
+
+  .fn-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 400px; color: var(--text-muted); font-size: 14px; text-align: center; gap: 10px;
+  }
+  .fn-nav-btns { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .fn-nav-btn {
+    display: flex; align-items: center; gap: 6px; padding: 7px 14px;
+    border: 1px solid var(--border); border-radius: 8px; font-size: 12px;
+    cursor: pointer; background: var(--bg-card); color: var(--text-secondary); transition: all 0.15s;
+  }
+  .fn-nav-btn:hover { border-color: var(--finance); color: var(--finance); }
+  .fn-nav-btn:disabled { opacity: 0.35; cursor: default; }
+
+  #finance .section-head { margin-bottom: 0; padding: 1rem 1.5rem 0.75rem; }
+  #finance .doc-count-pill { background: var(--finance-light); color: var(--finance); }
+
+  @media (max-width: 768px) {
+    .fn-layout { flex-direction: column; min-height: auto; }
+    .fn-sidebar { width: 100%; height: 240px; border-right: none; border-bottom: 1px solid var(--border); position: static; }
+  }
+
+  /* ── TOC (Table of Contents) ── */
+  .toc-wrap { display:flex; flex-direction:column; gap:6px; }
+  .toc-chapter {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--proxmox);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-card);
+    transition: box-shadow 0.15s;
+  }
+  .toc-chapter:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .toc-chapter-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0.85rem 1.2rem; cursor: pointer;
+    user-select: none; transition: background 0.15s;
+  }
+  .toc-chapter-header:hover { background: var(--bg-surface); }
+  .toc-num {
+    display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .toc-chapter-title { font-size: 14px; font-weight: 600; color: var(--text-primary); flex: 1; }
+  .toc-chapter-meta  { font-size: 11px; color: var(--text-muted); }
+  .toc-chevron { font-size: 11px; color: var(--text-muted); transition: transform 0.2s; }
+  .toc-chapter.open > .toc-chapter-header .toc-chevron { transform: rotate(180deg); }
+  .toc-body { display: none; border-top: 1px solid var(--border); padding: 0.75rem 1.2rem 0.75rem 3.2rem; }
+  .toc-chapter.open > .toc-body { display: block; }
+  .toc-section {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 5px 0; border-bottom: 0.5px solid var(--border);
+  }
+  .toc-section:last-child { border-bottom: none; }
+  .toc-section-num { font-size: 11px; color: var(--text-muted); min-width: 28px; flex-shrink: 0; margin-top: 1px; }
+  .toc-section-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; flex: 1; }
+  .toc-section-sub {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 3px 0 3px 20px; border-bottom: none;
+  }
+  .toc-section-sub .toc-section-num { font-size: 10px; min-width: 24px; color: var(--text-muted); }
+  .toc-section-sub .toc-section-text { font-size: 12px; color: var(--text-muted); }
+  .toc-badge-soon {
+    font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 4px;
+    background: var(--bg-surface); color: var(--text-muted); flex-shrink: 0; margin-top: 2px;
+  }
+  .toc-status-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0.65rem 1.2rem; background: var(--bg-surface);
+    border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-muted);
+  }
+  .toc-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .toc-dot.done  { background: var(--proxmox); }
+  .toc-dot.soon  { background: var(--border-strong); }
+
+  /* ── MINDMAP ── */
+  .mindmap-wrap { width:100%; overflow-x:auto; padding:1rem 0; }
+  .mm-root { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+  .mm-node { position:relative; }
+  .mm-label {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 12px; border-radius:8px; cursor:pointer;
+    font-size:12px; font-weight:500; line-height:1.4;
+    border:1px solid transparent; transition:all 0.15s;
+    max-width:560px; word-break:break-word; user-select:none;
+  }
+  .mm-label:hover { filter:brightness(0.93); }
+  .mm-label.mm-l0 { font-size:15px; font-weight:700; padding:8px 18px; border-radius:12px; background:var(--virt); color:#fff; }
+  .mm-label.mm-l1 { background:var(--virt-light); color:var(--virt); border-color:var(--virt); font-size:13px; font-weight:600; }
+  .mm-label.mm-l2 { background:var(--bg-surface); color:var(--text-primary); border-color:var(--border); }
+  .mm-label.mm-l3 { background:var(--bg-card); color:var(--text-secondary); border-color:var(--border); font-size:11px; font-weight:400; }
+  .mm-label.mm-l4 { background:transparent; color:var(--text-muted); border:none; font-size:11px; font-family:'Courier New',monospace; padding:3px 8px; }
+  .mm-label.mm-link { color:var(--finance); text-decoration:underline; }
+  .mm-chevron { font-size:9px; flex-shrink:0; transition:transform 0.2s; }
+  .mm-node.collapsed > .mm-label .mm-chevron { transform:rotate(-90deg); }
+  .mm-children { display:flex; flex-direction:column; gap:2px; padding-left:24px; margin-top:2px; border-left:2px solid var(--border); margin-left:14px; padding-top:2px; padding-bottom:2px; }
+  .mm-node.collapsed > .mm-children { display:none; }
+  .mm-cmd { font-family:'Courier New',monospace; font-size:10px; background:var(--bg-surface); color:var(--text-primary); border-radius:5px; padding:2px 7px; border:1px solid var(--border); white-space:pre-wrap; word-break:break-all; }
+  .mm-search-wrap { display:flex; gap:8px; margin-bottom:1rem; }
+  .mm-search { flex:1; padding:7px 12px; border:1px solid var(--border); border-radius:8px; font-size:13px; background:var(--bg-card); color:var(--text-primary); }
+  .mm-search:focus { outline:none; border-color:var(--virt); }
+  .mm-expand-btn { padding:7px 14px; border:1px solid var(--border); border-radius:8px; font-size:12px; cursor:pointer; background:var(--bg-card); color:var(--text-secondary); }
+  .mm-node.mm-hidden { display:none; }
+  .mm-node.mm-highlight > .mm-label { background: #FFF3CD; border-color:#F0AD00; color:#7a5000; }
+
+  @media (max-width:640px) {
+    header { padding: 1.2rem 1rem; }
+    nav { padding: 0 0.5rem; }
+    main { padding: 0 0.75rem; margin: 1rem auto; }
+    .tab-btn { padding: 0.9rem 0.75rem; font-size: 12px; }
+    .lesson { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Kiến Thức <span>Tổng Hợp</span></div>
+  <span class="update-badge">Cập nhật: 18/03/2026</span>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="finance" onclick="switchTab('finance')">
+    <span class="tab-icon">₫</span>Tài chính<span class="tab-count">4</span>
+  </button>
+  <button class="tab-btn" data-tab="eco" onclick="switchTab('eco')">
+    <span class="tab-icon">📊</span>Kinh tế<span class="tab-count">0</span>
+  </button>
+  <button class="tab-btn" data-tab="stock" onclick="switchTab('stock')">
+    <span class="tab-icon">📈</span>Chứng khoán<span class="tab-count">0</span>
+  </button>
+  <button class="tab-btn" data-tab="english" onclick="switchTab('english')">
+    <span class="tab-icon">A</span>Tiếng Anh<span class="tab-count">0</span>
+  </button>
+  <button class="tab-btn" data-tab="virt" onclick="switchTab('virt')">
+    <span class="tab-icon">⚙</span>Hệ thống ảo hóa<span class="tab-count">6</span>
+  </button>
+  <button class="tab-btn" data-tab="monitor" onclick="switchTab('monitor')">
+    <span class="tab-icon">◉</span>Monitor<span class="tab-count">0</span>
+  </button>
+  </nav>
+
+<main>
+
+<!-- ══════════ TÀI CHÍNH ══════════ -->
+<div class="panel active" id="eco">
+  <div class="section-head" style="padding:1rem 1.5rem 0.75rem;">
+    <div>
+      <div class="section-title">Kinh tế</div>
+      <div class="section-subtitle">Vi mô · Vĩ mô · Hành vi · Ứng dụng · Tài chính · Thị trường · Kỹ năng</div>
+    </div>
+    <span class="doc-count-pill">7 chương · Đang cập nhật</span>
+  </div>
+
+  <div class="eco-layout">
+
+    <!-- ══ LEFT SIDEBAR ══ -->
+    <div class="eco-sidebar">
+      <div class="eco-sidebar-search">
+        <input type="text" id="ecoSearch" placeholder="🔍 Tìm mục..." oninput="ecoSearch(this.value)">
+      </div>
+      <div class="eco-toc" id="ecoToc">
+
+        <!-- CHƯƠNG I -->
+        <div class="eco-chapter" id="ecoch-1">
+          <div class="eco-chapter-hdr active" onclick="ecoToggleChapter(1); ecoShowArticle('eco-1-0')">
+            <div class="eco-chnum">I</div>
+            <span>Kinh tế Vi mô</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <!-- 1. Cung-Cầu — có sub-menu -->
+            <div class="eco-item eco-item-parent active" onclick="ecoToggleSub('eco-sub-1'); ecoShowArticle('eco-1-1')">
+              <span class="eco-dot" style="background:var(--eco);"></span>1. Cung – Cầu (Supply &amp; Demand)
+            </div>
+            <div id="eco-sub-1" class="eco-subitems">
+              <div class="eco-item eco-sub active" onclick="ecoShowArticle('eco-1-1-1')"><span class="eco-dot" style="background:var(--eco);"></span>1.1 Khái niệm cung, cầu</div>
+              <div class="eco-item eco-sub" onclick="ecoShowArticle('eco-1-1-2')"><span class="eco-dot" style="background:var(--eco);"></span>1.2 Đường cung – đường cầu</div>
+              <div class="eco-item eco-sub" onclick="ecoShowArticle('eco-1-1-3')"><span class="eco-dot" style="background:var(--eco);"></span>1.3 Điểm cân bằng (Equilibrium)</div>
+              <div class="eco-item eco-sub" onclick="ecoShowArticle('eco-1-1-4')"><span class="eco-dot" style="background:var(--eco);"></span>1.4 Dịch chuyển cung – cầu</div>
+              <div class="eco-item eco-sub" onclick="ecoShowArticle('eco-1-1-5')"><span class="eco-dot" style="background:var(--eco);"></span>1.5 Ảnh hưởng: giá, thu nhập, thị hiếu</div>
+              <div class="eco-item eco-sub" onclick="ecoShowArticle('eco-1-1-6')"><span class="eco-dot" style="background:var(--eco);"></span>1.6 Ứng dụng dự đoán giá</div>
+            </div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-1-2')"><span class="eco-dot"></span>2. Độ co giãn (Elasticity)</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-1-3')"><span class="eco-dot"></span>3. Lý thuyết hành vi tiêu dùng</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-1-4')"><span class="eco-dot"></span>4. Chi phí &amp; sản xuất</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-1-5')"><span class="eco-dot"></span>5. Cấu trúc thị trường</div>
+          </div>
+        </div>
+
+        <!-- CHƯƠNG II -->
+        <div class="eco-chapter collapsed" id="ecoch-2">
+          <div class="eco-chapter-hdr" onclick="ecoToggleChapter(2)">
+            <div class="eco-chnum">II</div>
+            <span>Kinh tế Vĩ mô</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <div class="eco-item" onclick="ecoShowArticle('eco-2-1')"><span class="eco-dot"></span>1. Tổng sản phẩm quốc nội (GDP)</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-2-2')"><span class="eco-dot"></span>2. Lạm phát (Inflation)</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-2-3')"><span class="eco-dot"></span>3. Lãi suất (Interest Rate)</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-2-4')"><span class="eco-dot"></span>4. Thất nghiệp</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-2-5')"><span class="eco-dot"></span>5. Chu kỳ kinh tế</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-2-6')"><span class="eco-dot"></span>6. Chính sách kinh tế</div>
+          </div>
+        </div>
+
+        <!-- CHƯƠNG III -->
+        <div class="eco-chapter collapsed" id="ecoch-3">
+          <div class="eco-chapter-hdr" onclick="ecoToggleChapter(3)">
+            <div class="eco-chnum">III</div>
+            <span>Kinh tế Hành vi</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <div class="eco-item" onclick="ecoShowArticle('eco-3-1')"><span class="eco-dot"></span>1. Thiên kiến nhận thức (Bias)</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-3-2')"><span class="eco-dot"></span>2. Hành vi phi lý trí</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-3-3')"><span class="eco-dot"></span>3. Hiệu ứng đám đông</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-3-4')"><span class="eco-dot"></span>4. Tâm lý đầu tư</div>
+          </div>
+        </div>
+
+        <!-- CHƯƠNG IV -->
+        <div class="eco-chapter collapsed" id="ecoch-4">
+          <div class="eco-chapter-hdr" onclick="ecoToggleChapter(4)">
+            <div class="eco-chnum">IV</div>
+            <span>Kinh tế Ứng dụng Cá nhân</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <div class="eco-item" onclick="ecoShowArticle('eco-4-1')"><span class="eco-dot"></span>1. Tiêu dùng thông minh</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-4-2')"><span class="eco-dot"></span>2. Quyết định tài chính</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-4-3')"><span class="eco-dot"></span>3. Tối ưu thu nhập</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-4-4')"><span class="eco-dot"></span>4. Ứng dụng kinh tế vào đời sống</div>
+          </div>
+        </div>
+
+        <!-- CHƯƠNG V -->
+        <div class="eco-chapter collapsed" id="ecoch-5">
+          <div class="eco-chapter-hdr" onclick="ecoToggleChapter(5)">
+            <div class="eco-chnum">V</div>
+            <span>Kế toán &amp; Phân tích Tài chính</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <div class="eco-item" onclick="ecoShowArticle('eco-5-1')"><span class="eco-dot"></span>1. Báo cáo tài chính</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-5-2')"><span class="eco-dot"></span>2. Chỉ số tài chính</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-5-3')"><span class="eco-dot"></span>3. Dòng tiền (Cash Flow)</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-5-4')"><span class="eco-dot"></span>4. Sức khỏe tài chính doanh nghiệp</div>
+          </div>
+        </div>
+
+        <!-- CHƯƠNG VI -->
+        <div class="eco-chapter collapsed" id="ecoch-6">
+          <div class="eco-chapter-hdr" onclick="ecoToggleChapter(6)">
+            <div class="eco-chnum">VI</div>
+            <span>Thị trường &amp; Hệ thống Tài chính</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <div class="eco-item" onclick="ecoShowArticle('eco-6-1')"><span class="eco-dot"></span>1. Thị trường tài chính</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-6-2')"><span class="eco-dot"></span>2. Ngân hàng &amp; tín dụng</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-6-3')"><span class="eco-dot"></span>3. Dòng tiền trong nền kinh tế</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-6-4')"><span class="eco-dot"></span>4. Toàn cầu hóa</div>
+          </div>
+        </div>
+
+        <!-- CHƯƠNG VII -->
+        <div class="eco-chapter collapsed" id="ecoch-7">
+          <div class="eco-chapter-hdr" onclick="ecoToggleChapter(7)">
+            <div class="eco-chnum">VII</div>
+            <span>Kỹ năng Bổ trợ</span>
+            <span class="eco-ch-arrow">▼</span>
+          </div>
+          <div class="eco-items">
+            <div class="eco-item" onclick="ecoShowArticle('eco-7-1')"><span class="eco-dot"></span>1. Tư duy phân tích</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-7-2')"><span class="eco-dot"></span>2. Phân tích dữ liệu</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-7-3')"><span class="eco-dot"></span>3. Tư duy xác suất</div>
+            <div class="eco-item" onclick="ecoShowArticle('eco-7-4')"><span class="eco-dot"></span>4. Tư duy hệ thống</div>
+          </div>
+        </div>
+
+      </div><!-- end eco-toc -->
+    </div><!-- end eco-sidebar -->
+
+    <!-- ══ RIGHT CONTENT ══ -->
+    <div class="eco-content" id="ecoContent">
+
+      <!-- DEFAULT: Chương I mở đầu -->
+      <!-- ── WRAPPER eco-1-1 ── -->
+      <div class="eco-article" id="ecoa-eco-1-1" style="display:none;"></div>
+
+      <!-- ══ 1.1 Khái niệm cung, cầu ══ -->
+      <div class="eco-article" id="ecoa-eco-1-1-1" style="display:block;">
+        <div class="eco-article-header">
+          <div class="eco-chap-label">Chương I · Kinh tế Vi mô › 1. Cung – Cầu</div>
+          <div class="eco-article-title">1.1 Khái niệm Cung &amp; Cầu</div>
+        </div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.85;">
+          <div class="px-info-box" style="border-left-color:var(--eco);background:var(--eco-light);color:#5a2e08;margin-bottom:1.2rem;">
+            <strong style="color:var(--eco);">Tổng quan:</strong> Cung cầu là mối quan hệ giữa lượng hàng hóa/dịch vụ người bán sẵn sàng cung ứng <strong>(cung)</strong> và lượng người mua muốn tiêu thụ <strong>(cầu)</strong>. Quy luật này tự điều chỉnh giá cả: cầu lớn hơn cung → giá tăng; cung vượt cầu → giá giảm.
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem;">
+            <div class="px-feature-card" style="border-top:3px solid var(--eco);">
+              <div class="px-feature-title" style="color:var(--eco);font-size:14px;">📦 Cung (Supply)</div>
+              <div class="px-feature-desc">Tổng lượng hàng hóa/dịch vụ mà nhà sản xuất <strong>sẵn sàng và có khả năng</strong> đưa ra thị trường với các mức giá khác nhau trong một khoảng thời gian.</div>
+            </div>
+            <div class="px-feature-card" style="border-top:3px solid var(--eco);">
+              <div class="px-feature-title" style="color:var(--eco);font-size:14px;">🛒 Cầu (Demand)</div>
+              <div class="px-feature-desc">Nhu cầu <strong>có khả năng thanh toán</strong> của người tiêu dùng đối với hàng hóa/dịch vụ trên thị trường tại các mức giá và thời điểm nhất định.</div>
+            </div>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">Quy luật Cung – Cầu</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;">
+            <div style="display:flex;align-items:center;gap:12px;background:#FEF2F2;border-radius:10px;padding:12px 16px;border-left:4px solid #EF4444;">
+              <div style="font-size:20px;flex-shrink:0;">📈</div>
+              <div><div style="font-weight:700;color:#DC2626;font-size:13px;">Cung &lt; Cầu → Giá tăng</div>
+              <div style="font-size:12.5px;color:#7F1D1D;margin-top:2px;">Hàng hóa thiếu hụt, giá tăng cao. <em>VD: khẩu trang dịch Covid-19.</em></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;background:#EFF6FF;border-radius:10px;padding:12px 16px;border-left:4px solid #3B82F6;">
+              <div style="font-size:20px;flex-shrink:0;">📉</div>
+              <div><div style="font-weight:700;color:#1D4ED8;font-size:13px;">Cung &gt; Cầu → Giá giảm</div>
+              <div style="font-size:12.5px;color:#1E3A8A;margin-top:2px;">Hàng hóa dư thừa, buộc giảm giá để kích cầu tiêu thụ.</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;background:#F0FDF4;border-radius:10px;padding:12px 16px;border-left:4px solid #22C55E;">
+              <div style="font-size:20px;flex-shrink:0;">⚖️</div>
+              <div><div style="font-weight:700;color:#15803D;font-size:13px;">Cung = Cầu → Điểm cân bằng</div>
+              <div style="font-size:12.5px;color:#14532D;margin-top:2px;">Giá cả ổn định, thị trường tự cân bằng.</div></div>
+            </div>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">Tác dụng &amp; Yếu tố ảnh hưởng</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <div style="font-weight:700;color:var(--eco);font-size:13px;margin-bottom:8px;">📦 Ảnh hưởng đến Cung</div>
+              <ul style="padding-left:1.2rem;margin:0;font-size:12.5px;">
+                <li style="margin-bottom:4px;">Chi phí sản xuất</li>
+                <li style="margin-bottom:4px;">Công nghệ sản xuất</li>
+                <li style="margin-bottom:4px;">Chính sách thuế &amp; trợ cấp</li>
+                <li>Số lượng nhà sản xuất</li>
+              </ul>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <div style="font-weight:700;color:var(--eco);font-size:13px;margin-bottom:8px;">🛒 Ảnh hưởng đến Cầu</div>
+              <ul style="padding-left:1.2rem;margin:0;font-size:12.5px;">
+                <li style="margin-bottom:4px;">Thu nhập của người dân</li>
+                <li style="margin-bottom:4px;">Thị hiếu &amp; sở thích</li>
+                <li style="margin-bottom:4px;">Giá sản phẩm thay thế</li>
+                <li>Kỳ vọng về giá tương lai</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="eco-nav-btns">
+          <button class="eco-nav-btn" disabled>← Trước</button>
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-2');">1.2 Đường cung – cầu →</button>
+        </div>
+      </div>
+
+      <!-- ══ 1.2 Đường cung – đường cầu ══ -->
+      <div class="eco-article" id="ecoa-eco-1-1-2" style="display:none;">
+        <div class="eco-article-header">
+          <div class="eco-chap-label">Chương I · Kinh tế Vi mô › 1. Cung – Cầu</div>
+          <div class="eco-article-title">1.2 Đường Cung – Đường Cầu</div>
+        </div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.85;">
+          <div class="px-info-box" style="border-left-color:var(--eco);background:var(--eco-light);color:#5a2e08;margin-bottom:1rem;">
+            Đường cầu (D) dốc xuống và đường cung (S) dốc lên là công cụ đồ thị thể hiện mối quan hệ giữa <strong>giá cả và số lượng</strong>. Chúng cắt nhau tại <strong>điểm cân bằng (E)</strong>.
+          </div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.2rem;">
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;margin-bottom:8px;">Biểu đồ Cung – Cầu &amp; Điểm Cân bằng</div>
+            <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;display:block;margin:0 auto;">
+              <line x1="60" y1="20" x2="60" y2="270" stroke="#9E9C96" stroke-width="2"/>
+              <line x1="60" y1="270" x2="440" y2="270" stroke="#9E9C96" stroke-width="2"/>
+              <polygon points="60,14 55,26 65,26" fill="#9E9C96"/>
+              <polygon points="446,270 434,265 434,275" fill="#9E9C96"/>
+              <text x="30" y="150" font-size="12" fill="#6B6860" font-family="Be Vietnam Pro,sans-serif" text-anchor="middle" transform="rotate(-90,30,150)">Giá (P)</text>
+              <text x="250" y="295" font-size="12" fill="#6B6860" font-family="Be Vietnam Pro,sans-serif" text-anchor="middle">Lượng (Q)</text>
+              <line x1="60" y1="160" x2="435" y2="160" stroke="#EFEDE7" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="240" y1="20" x2="240" y2="270" stroke="#EFEDE7" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="90" y1="60" x2="420" y2="250" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="428" y="255" font-size="13" font-weight="700" fill="#185FA5" font-family="Be Vietnam Pro,sans-serif">D</text>
+              <polygon points="420,250 410,238 416,254" fill="#185FA5"/>
+              <line x1="90" y1="250" x2="420" y2="60" stroke="#854F0B" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="428" y="65" font-size="13" font-weight="700" fill="#854F0B" font-family="Be Vietnam Pro,sans-serif">S</text>
+              <polygon points="420,60 410,72 416,56" fill="#854F0B"/>
+              <circle cx="255" cy="155" r="7" fill="#1D9E75" stroke="white" stroke-width="2"/>
+              <text x="268" y="148" font-size="13" font-weight="700" fill="#1D9E75" font-family="Be Vietnam Pro,sans-serif">E</text>
+              <line x1="255" y1="155" x2="255" y2="270" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <line x1="255" y1="155" x2="60" y2="155" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <text x="255" y="285" font-size="11" fill="#1D9E75" font-weight="600" font-family="Be Vietnam Pro,sans-serif" text-anchor="middle">Q*</text>
+              <text x="48" y="159" font-size="11" fill="#1D9E75" font-weight="600" font-family="Be Vietnam Pro,sans-serif" text-anchor="end">P*</text>
+              <text x="340" y="105" font-size="10" fill="#DC2626" font-family="Be Vietnam Pro,sans-serif" text-anchor="middle">Cung &gt; Cầu (Dư thừa ↓giá)</text>
+              <text x="155" y="222" font-size="10" fill="#1D4ED8" font-family="Be Vietnam Pro,sans-serif" text-anchor="middle">Cầu &gt; Cung (Thiếu hụt ↑giá)</text>
+            </svg>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid #185FA5;">1. Đường cầu (D) — Dốc xuống</h2>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:0.8rem;">
+            <ul style="padding-left:1.2rem;margin:0;font-size:13px;">
+              <li style="margin-bottom:6px;"><strong>Định nghĩa:</strong> Biểu diễn số lượng người tiêu dùng muốn và có khả năng mua ở các mức giá khác nhau.</li>
+              <li style="margin-bottom:6px;"><strong>Đặc điểm:</strong> <span style="color:#185FA5;font-weight:600;">Dốc xuống</span> — tỷ lệ nghịch (giá tăng → cầu giảm).</li>
+              <li><strong>Dịch chuyển:</strong> Thu nhập · thị hiếu · giá hàng thay thế/bổ sung · quy mô dân số.</li>
+            </ul>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid #854F0B;">2. Đường cung (S) — Dốc lên</h2>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:0.8rem;">
+            <ul style="padding-left:1.2rem;margin:0;font-size:13px;">
+              <li style="margin-bottom:6px;"><strong>Định nghĩa:</strong> Biểu diễn số lượng người sản xuất sẵn sàng cung ứng ở các mức giá khác nhau.</li>
+              <li style="margin-bottom:6px;"><strong>Đặc điểm:</strong> <span style="color:#854F0B;font-weight:600;">Dốc lên</span> — tỷ lệ thuận (giá tăng → cung tăng).</li>
+              <li><strong>Dịch chuyển:</strong> Chi phí sản xuất · công nghệ · chính sách thuế/trợ giá.</li>
+            </ul>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">3. Di chuyển vs. Dịch chuyển đường</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <div style="font-weight:700;color:var(--text-primary);font-size:13px;margin-bottom:6px;">↕️ Di chuyển (Movement)</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);">Khi <strong>giá của chính hàng hóa đó</strong> thay đổi. Điểm dịch chuyển dọc theo đường.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;">
+              <div style="font-weight:700;color:var(--text-primary);font-size:13px;margin-bottom:6px;">↔️ Dịch chuyển (Shift)</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);">Khi <strong>yếu tố ngoài giá</strong> (thu nhập, công nghệ…) thay đổi. Toàn bộ đường dịch sang trái/phải.</div>
+            </div>
+          </div>
+        </div>
+        <div class="eco-nav-btns">
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-1');">← 1.1 Khái niệm</button>
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-3');">1.3 Điểm cân bằng →</button>
+        </div>
+      </div>
+
+      <!-- ══ 1.3 Điểm cân bằng ══ -->
+      <div class="eco-article" id="ecoa-eco-1-1-3" style="display:none;">
+        <div class="eco-article-header">
+          <div class="eco-chap-label">Chương I · Kinh tế Vi mô › 1. Cung – Cầu</div>
+          <div class="eco-article-title">1.3 Điểm Cân bằng Thị trường (Market Equilibrium)</div>
+        </div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.85;">
+          <div class="px-info-box" style="border-left-color:#1D9E75;background:#E1F5EE;color:#0a4e33;margin-bottom:1.2rem;">
+            <strong style="color:#1D9E75;">Định nghĩa:</strong> Trạng thái tại đó đường cung và đường cầu giao nhau — lượng người mua muốn mua bằng đúng lượng người bán sẵn sàng bán. <strong>Giá cả ổn định</strong>, không có dư thừa hay thiếu hụt — thị trường được "dọn sạch".
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid #1D9E75;">Đặc điểm chi tiết</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-left:3px solid #1D9E75;">
+              <strong style="font-size:13px;">💰 Giá cân bằng (P*)</strong>
+              <div style="font-size:12.5px;margin-top:4px;">Mức giá tại đó lượng cung bằng lượng cầu.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-left:3px solid #1D9E75;">
+              <strong style="font-size:13px;">📊 Sản lượng cân bằng (Q*)</strong>
+              <div style="font-size:12.5px;margin-top:4px;">Số lượng hàng hóa được giao dịch tại mức giá cân bằng.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-left:3px solid #1D9E75;">
+              <strong style="font-size:13px;">🔄 Cơ chế tự điều chỉnh</strong>
+              <div style="font-size:12.5px;margin-top:4px;">Giá <strong>cao hơn P*</strong> → dư cung → giá bị kéo xuống. Giá <strong>thấp hơn P*</strong> → dư cầu → giá bị đẩy lên. Thị trường tự điều chỉnh về E.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-left:3px solid #1D9E75;">
+              <strong style="font-size:13px;">📍 Sự dịch chuyển điểm E</strong>
+              <div style="font-size:12.5px;margin-top:4px;">Khi cung hoặc cầu thay đổi (thu nhập, thị hiếu, công nghệ…), điểm E di chuyển đến vị trí mới.</div>
+            </div>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">Ứng dụng</h2>
+          <ul style="padding-left:1.4rem;margin:0;font-size:13px;">
+            <li style="margin-bottom:6px;">Xác định <strong>giá và sản lượng tối ưu</strong> trong kinh tế vi mô.</li>
+            <li>Phân tích chứng khoán: xác định <strong>vùng cung/cầu và xu hướng thị trường</strong>.</li>
+          </ul>
+        </div>
+        <div class="eco-nav-btns">
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-2');">← 1.2 Đường cung – cầu</button>
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-4');">1.4 Dịch chuyển →</button>
+        </div>
+      </div>
+
+      <!-- ══ 1.4 Dịch chuyển cung – cầu ══ -->
+      <div class="eco-article" id="ecoa-eco-1-1-4" style="display:none;">
+        <div class="eco-article-header">
+          <div class="eco-chap-label">Chương I · Kinh tế Vi mô › 1. Cung – Cầu</div>
+          <div class="eco-article-title">1.4 Dịch chuyển Cung – Cầu</div>
+        </div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.85;">
+          <div class="px-info-box" style="border-left-color:var(--eco);background:var(--eco-light);color:#5a2e08;margin-bottom:1.2rem;">
+            Dịch chuyển là sự thay đổi <strong>toàn bộ đường S hoặc D</strong> do yếu tố ngoài giá, làm thay đổi điểm cân bằng. Dịch sang <strong>phải = tăng</strong>, sang <strong>trái = giảm</strong>.
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid #185FA5;">1. Dịch chuyển đường Cầu (D)</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;">
+            <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:13px;">
+              <div style="font-weight:700;color:#1D4ED8;font-size:12.5px;margin-bottom:6px;">➡️ D dịch phải (Cầu tăng)</div>
+              <ul style="padding-left:1.1rem;margin:0;font-size:12px;">
+                <li style="margin-bottom:3px;">Thu nhập người dùng tăng</li>
+                <li style="margin-bottom:3px;">Thị hiếu tốt hơn (trend)</li>
+                <li style="margin-bottom:3px;">Giá hàng thay thế tăng</li>
+                <li>Giá hàng bổ sung giảm</li>
+              </ul>
+            </div>
+            <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:13px;">
+              <div style="font-weight:700;color:#DC2626;font-size:12.5px;margin-bottom:6px;">⬅️ D dịch trái (Cầu giảm)</div>
+              <ul style="padding-left:1.1rem;margin:0;font-size:12px;">
+                <li style="margin-bottom:3px;">Thu nhập giảm</li>
+                <li style="margin-bottom:3px;">Thị hiếu kém đi (lỗi mốt)</li>
+                <li>Kỳ vọng giá giảm trong tương lai</li>
+              </ul>
+            </div>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid #854F0B;">2. Dịch chuyển đường Cung (S)</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;">
+            <div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:13px;">
+              <div style="font-weight:700;color:#C2410C;font-size:12.5px;margin-bottom:6px;">➡️ S dịch phải (Cung tăng)</div>
+              <ul style="padding-left:1.1rem;margin:0;font-size:12px;">
+                <li style="margin-bottom:3px;">Công nghệ mới, hiệu quả hơn</li>
+                <li style="margin-bottom:3px;">Giảm chi phí sản xuất</li>
+                <li style="margin-bottom:3px;">Thuế giảm / trợ cấp tăng</li>
+                <li>Thêm nhà sản xuất tham gia</li>
+              </ul>
+            </div>
+            <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:13px;">
+              <div style="font-weight:700;color:#DC2626;font-size:12.5px;margin-bottom:6px;">⬅️ S dịch trái (Cung giảm)</div>
+              <ul style="padding-left:1.1rem;margin:0;font-size:12px;">
+                <li style="margin-bottom:3px;">Chi phí đầu vào tăng</li>
+                <li style="margin-bottom:3px;">Công nghệ lạc hậu</li>
+                <li>Thuế tăng</li>
+              </ul>
+            </div>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">3. Tác động đến điểm cân bằng</h2>
+          <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+              <thead><tr style="background:var(--eco);color:#fff;">
+                <th style="padding:9px 12px;text-align:left;">Thay đổi</th>
+                <th style="padding:9px 12px;text-align:center;">P* (Giá)</th>
+                <th style="padding:9px 12px;text-align:center;">Q* (Lượng)</th>
+              </tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:9px 12px;font-weight:600;">Cầu tăng (D → phải)</td>
+                  <td style="padding:9px 12px;text-align:center;color:#DC2626;font-weight:600;">↑ Tăng</td>
+                  <td style="padding:9px 12px;text-align:center;color:#DC2626;font-weight:600;">↑ Tăng</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border);background:var(--bg-surface);">
+                  <td style="padding:9px 12px;font-weight:600;">Cầu giảm (D → trái)</td>
+                  <td style="padding:9px 12px;text-align:center;color:#1D4ED8;font-weight:600;">↓ Giảm</td>
+                  <td style="padding:9px 12px;text-align:center;color:#1D4ED8;font-weight:600;">↓ Giảm</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:9px 12px;font-weight:600;">Cung tăng (S → phải)</td>
+                  <td style="padding:9px 12px;text-align:center;color:#1D4ED8;font-weight:600;">↓ Giảm</td>
+                  <td style="padding:9px 12px;text-align:center;color:#DC2626;font-weight:600;">↑ Tăng</td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 12px;font-weight:600;">Cung giảm (S → trái)</td>
+                  <td style="padding:9px 12px;text-align:center;color:#DC2626;font-weight:600;">↑ Tăng</td>
+                  <td style="padding:9px 12px;text-align:center;color:#1D4ED8;font-weight:600;">↓ Giảm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="background:var(--bg-surface);border-radius:10px;padding:13px;margin-top:1rem;font-size:13px;border:1px solid var(--border);">
+            <strong>📌 Ví dụ:</strong> Chính phủ giảm thuế → S dịch sang <strong>phải</strong> → P* giảm, Q* tăng.
+          </div>
+        </div>
+        <div class="eco-nav-btns">
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-3');">← 1.3 Điểm cân bằng</button>
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-5');">1.5 Ảnh hưởng →</button>
+        </div>
+      </div>
+
+      <!-- ══ 1.5 Ảnh hưởng ══ -->
+      <div class="eco-article" id="ecoa-eco-1-1-5" style="display:none;">
+        <div class="eco-article-header">
+          <div class="eco-chap-label">Chương I · Kinh tế Vi mô › 1. Cung – Cầu</div>
+          <div class="eco-article-title">1.5 Ảnh hưởng của Giá, Thu nhập &amp; Thị hiếu</div>
+        </div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.85;">
+          <div class="px-info-box" style="border-left-color:var(--eco);background:var(--eco-light);color:#5a2e08;margin-bottom:1.2rem;">
+            Giá, thu nhập và thị hiếu là ba yếu tố cốt lõi ảnh hưởng trực tiếp đến <strong>cầu hàng hóa</strong>, làm dịch chuyển đường cầu trên thị trường.
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">1. Ảnh hưởng của Giá cả (P)</h2>
+          <ul style="padding-left:1.4rem;margin-bottom:1rem;font-size:13px;">
+            <li style="margin-bottom:6px;"><strong>Quy luật cầu:</strong> Giá tăng → cầu giảm (tỷ lệ nghịch), nếu yếu tố khác không đổi.</li>
+            <li style="margin-bottom:6px;"><strong>Hàng thiết yếu:</strong> Ít nhạy cảm với giá — người dân vẫn phải mua dù giá tăng.</li>
+            <li><strong>Hàng xa xỉ/thông thường:</strong> Nhạy cảm với giá cao — giá tăng mạnh sẽ giảm cầu đáng kể.</li>
+          </ul>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">2. Ảnh hưởng của Thu nhập (I)</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1rem;">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div style="font-weight:700;color:var(--eco);font-size:12.5px;margin-bottom:5px;">🧺 Hàng thông thường</div>
+              <div style="font-size:12px;">Thu nhập tăng → cầu tăng.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div style="font-weight:700;color:var(--eco);font-size:12.5px;margin-bottom:5px;">📉 Hàng cấp thấp</div>
+              <div style="font-size:12px;">Thu nhập tăng → cầu giảm (chuyển sang hàng chất lượng cao hơn).</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div style="font-weight:700;color:var(--eco);font-size:12.5px;margin-bottom:5px;">💎 Hàng xa xỉ</div>
+              <div style="font-size:12px;">Thu nhập tăng nhanh → cầu tăng nhanh hơn mức thu nhập.</div>
+            </div>
+          </div>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">3. Ảnh hưởng của Thị hiếu (T)</h2>
+          <ul style="padding-left:1.4rem;margin-bottom:1rem;font-size:13px;">
+            <li style="margin-bottom:6px;">Thị hiếu, tâm lý, phong tục thay đổi → cầu thay đổi dù giá không đổi.</li>
+            <li style="margin-bottom:6px;"><strong>Thị hiếu tăng</strong> (trend, quảng cáo tốt) → đường cầu dịch phải → cầu tăng.</li>
+            <li><strong>Thị hiếu giảm</strong> (lỗi mốt, không tốt cho sức khỏe) → đường cầu dịch trái → cầu giảm.</li>
+          </ul>
+          <h2 style="font-size:16px;font-weight:700;color:var(--text-primary);margin:1.4rem 0 0.7rem;padding-left:10px;border-left:3px solid var(--eco);">Tóm tắt</h2>
+          <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);">
+            <table style="width:100%;border-collapse:collapse;font-size:13px;">
+              <thead><tr style="background:var(--eco);color:#fff;">
+                <th style="padding:9px 12px;text-align:left;">Yếu tố</th>
+                <th style="padding:9px 12px;text-align:center;">Thay đổi</th>
+                <th style="padding:9px 12px;text-align:center;">Tác động đến Cầu</th>
+              </tr></thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border);">
+                  <td style="padding:9px 12px;font-weight:600;">Giá (P)</td>
+                  <td style="padding:9px 12px;text-align:center;">↑ Tăng</td>
+                  <td style="padding:9px 12px;text-align:center;color:#DC2626;font-weight:600;">↓ Giảm (ngược chiều)</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border);background:var(--bg-surface);">
+                  <td style="padding:9px 12px;font-weight:600;">Thu nhập (I) — hàng thông thường</td>
+                  <td style="padding:9px 12px;text-align:center;">↑ Tăng</td>
+                  <td style="padding:9px 12px;text-align:center;color:#16A34A;font-weight:600;">↑ Tăng (thuận chiều)</td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 12px;font-weight:600;">Thị hiếu (T)</td>
+                  <td style="padding:9px 12px;text-align:center;">↑ Tăng</td>
+                  <td style="padding:9px 12px;text-align:center;color:#16A34A;font-weight:600;">↑ Tăng (thuận chiều)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="eco-nav-btns">
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-4');">← 1.4 Dịch chuyển</button>
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-6');">1.6 Ứng dụng →</button>
+        </div>
+      </div>
+
+      <!-- ══ 1.6 Ứng dụng ══ -->
+      <div class="eco-article" id="ecoa-eco-1-1-6" style="display:none;">
+        <div class="eco-article-header">
+          <div class="eco-chap-label">Chương I · Kinh tế Vi mô › 1. Cung – Cầu</div>
+          <div class="eco-article-title">1.6 Ứng dụng: Dự đoán giá hàng hóa / Cổ phiếu</div>
+        </div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.85;">
+          <div class="px-info-box" style="border-left-color:var(--eco);background:var(--eco-light);color:#5a2e08;margin-bottom:1.2rem;">
+            Ứng dụng cung – cầu là nền tảng cốt lõi để <strong>giải thích sự hình thành giá cả</strong>, dự báo xu hướng thị trường và ra quyết định kinh doanh.
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:1rem;">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--eco);">
+              <div style="font-weight:700;font-size:13px;color:var(--text-primary);margin-bottom:6px;">📈 Dự báo giá cả &amp; thị trường</div>
+              <div style="font-size:13px;">Dựa trên cung và cầu để dự đoán giá chứng khoán, bất động sản, vàng, nông sản. Khi cung thấp hơn cầu → giá tăng.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--eco);">
+              <div style="font-weight:700;font-size:13px;color:var(--text-primary);margin-bottom:6px;">🏢 Ra quyết định kinh doanh</div>
+              <div style="font-size:13px;">Doanh nghiệp sử dụng cung – cầu để quyết định <strong>số lượng sản xuất, đặt giá, quản lý hàng tồn kho</strong> và phân tích đối thủ cạnh tranh.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--eco);">
+              <div style="font-weight:700;font-size:13px;color:var(--text-primary);margin-bottom:6px;">📊 Phân tích kỹ thuật đầu tư</div>
+              <div style="font-size:13px;">Nhà đầu tư sử dụng <strong>vùng cung/cầu</strong> để xác định thời điểm mua vào/bán ra, nhận biết tín hiệu đảo chiều thị trường chứng khoán.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--eco);">
+              <div style="font-weight:700;font-size:13px;color:var(--text-primary);margin-bottom:6px;">🏛️ Chính sách của Chính phủ</div>
+              <div style="font-size:13px;">Chính phủ áp dụng quy luật cung – cầu để can thiệp qua <strong>thuế, trần giá, trợ cấp</strong> nhằm ổn định giá cả hàng hóa thiết yếu.</div>
+            </div>
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:3px solid var(--eco);">
+              <div style="font-weight:700;font-size:13px;color:var(--text-primary);margin-bottom:6px;">🧠 Đánh giá tâm lý thị trường</div>
+              <div style="font-size:13px;">Cầu tăng nhưng cung giảm → kỳ vọng tích cực của nhà đầu tư → xu hướng tăng của dòng tiền.</div>
+            </div>
+          </div>
+          <div style="background:var(--bg-surface);border-radius:10px;padding:14px;font-size:13px;border:1px solid var(--border);">
+            <strong>💡 Tóm lại:</strong> Ứng dụng cung – cầu giúp <strong>tối ưu hóa nguồn lực, quản lý rủi ro</strong> và ra quyết định hiệu quả trong mọi lĩnh vực.
+          </div>
+        </div>
+        <div class="eco-nav-btns">
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-1-5');">← 1.5 Ảnh hưởng</button>
+          <button class="eco-nav-btn" onclick="ecoShowArticle('eco-1-2');">2. Độ co giãn →</button>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="eco-empty" id="ecoa-empty" style="display:none;">
+        <div style="font-size:36px;opacity:0.2;">📄</div>
+        <div style="font-weight:600;color:var(--text-secondary);">Chưa có nội dung</div>
+        <div style="font-size:12px;">Gửi tài liệu để cập nhật mục này</div>
+      </div>
+
+    </div><!-- end eco-content -->
+  </div><!-- end eco-layout -->
+</div>
+
+<!-- ══════════ CHỨNG KHOÁN ══════════ -->
+<footer>Kiến Thức Tổng Hợp · Cập nhật thường xuyên · Được tạo bởi Claude AI</footer>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+    document.getElementById(tab).classList.add('active');
+    var main = document.querySelector('main');
+    if (tab === 'proxmox' || tab === 'finance' || tab === 'cephs3' || tab === 'eco') {
+      main.style.cssText = 'max-width:100%;margin:0;padding:0;';
+    } else {
+      main.style.cssText = '';
+    }
+    if (tab === 'virt' && !window._mmBuilt) { buildMindmap(); window._mmBuilt = true; }
+    if (tab === 'finance' && !window._fnBuilt) { fnBuildContent(); window._fnBuilt = true; }
+    if (tab === 'cephs3' && !window._csBuilt) { csShowArticle('cs-1-1'); window._csBuilt = true; }
+    if (tab === 'eco' && !window._ecoBuilt) { ecoShowArticle('eco-1-1'); window._ecoBuilt = true; }
+  }
+
+  /* ══ ECO ENGINE ══ */
+  function ecoShowArticle(id) {
+    // If parent article (eco-1-1), redirect to first sub-article
+    if (id === 'eco-1-1') { ecoShowArticle('eco-1-1-1'); return; }
+    document.querySelectorAll('#ecoContent .eco-article').forEach(function(a) { a.style.display = 'none'; });
+    document.querySelectorAll('#ecoToc .eco-item, #ecoToc .eco-item-parent').forEach(function(el) { el.classList.remove('active'); });
+    var article = document.getElementById('ecoa-' + id);
+    var empty   = document.getElementById('ecoa-empty');
+    if (article) {
+      article.style.display = 'block';
+      if (empty) empty.style.display = 'none';
+      window.scrollTo({ top: (document.getElementById('ecoContent') || {offsetTop:0}).offsetTop - 60, behavior: 'smooth' });
+    } else {
+      if (empty) empty.style.display = 'flex';
+    }
+    // Highlight matching sidebar items
+    document.querySelectorAll('#ecoToc .eco-item, #ecoToc .eco-item-parent, #ecoToc .eco-sub').forEach(function(el) {
+      if ((el.getAttribute('onclick') || '').indexOf("'" + id + "'") !== -1) el.classList.add('active');
+    });
+    // If sub-article, also highlight parent and ensure sub-menu is open
+    if (id.startsWith('eco-1-1-')) {
+      document.querySelectorAll('#ecoToc .eco-item-parent').forEach(function(el) {
+        if ((el.getAttribute('onclick') || '').indexOf("'eco-1-1'") !== -1) el.classList.add('active');
+      });
+      var sub = document.getElementById('eco-sub-1');
+      if (sub) sub.style.display = 'block';
+    }
+  }
+
+  function ecoToggleSub(subId) {
+    var sub = document.getElementById(subId);
+    if (!sub) return;
+    sub.style.display = (sub.style.display === 'none' || sub.style.display === '') ? 'block' : 'none';
+  }
+
+  function ecoToggleChapter(num) {
+    var ch = document.getElementById('ecoch-' + num);
+    if (!ch) return;
+    ch.classList.toggle('collapsed');
+    document.querySelectorAll('#ecoToc .eco-chapter-hdr').forEach(function(h) { h.classList.remove('active'); });
+    if (!ch.classList.contains('collapsed')) ch.querySelector('.eco-chapter-hdr').classList.add('active');
+  }
+
+  function ecoSearch(q) {
+    q = q.trim().toLowerCase();
+    document.querySelectorAll('#ecoToc .eco-chapter').forEach(function(ch) {
+      var items = ch.querySelectorAll('.eco-item');
+      var any = false;
+      items.forEach(function(it) {
+        var show = !q || it.textContent.toLowerCase().includes(q);
+        it.style.display = show ? '' : 'none';
+        if (show) any = true;
+      });
+      if (q && any) ch.classList.remove('collapsed');
+      ch.style.display = (!q || any || ch.querySelector('.eco-chapter-hdr').textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  }
+
+  /* ══ CEPH-S3 ENGINE ══ */
+  function csShowArticle(id) {
+    document.querySelectorAll('#csContent .px-article').forEach(function(a) { a.style.display = 'none'; });
+    document.querySelectorAll('#csToc .px-item').forEach(function(el) { el.classList.remove('active'); });
+    var article = document.getElementById('csa-' + id);
+    var empty   = document.getElementById('csa-empty');
+    if (article) {
+      article.style.display = 'block';
+      if (empty) empty.style.display = 'none';
+      window.scrollTo({ top: (document.getElementById('csContent') || {offsetTop:0}).offsetTop - 60, behavior: 'smooth' });
+    } else {
+      if (empty) empty.style.display = 'flex';
+    }
+    document.querySelectorAll('#csToc .px-item').forEach(function(el) {
+      if ((el.getAttribute('onclick') || '').indexOf("'" + id + "'") !== -1) el.classList.add('active');
+    });
+  }
+
+  function csToggleChapter(num) {
+    var ch = document.getElementById('csch-' + num);
+    if (!ch) return;
+    ch.classList.toggle('collapsed');
+    document.querySelectorAll('#csToc .px-chapter-hdr').forEach(function(h) { h.classList.remove('active'); });
+    if (!ch.classList.contains('collapsed')) ch.querySelector('.px-chapter-hdr').classList.add('active');
+  }
+
+  function csSearch(q) {
+    q = q.trim().toLowerCase();
+    document.querySelectorAll('#csToc .px-chapter').forEach(function(ch) {
+      var items = ch.querySelectorAll('.px-item');
+      var any = false;
+      items.forEach(function(it) {
+        var show = !q || it.textContent.toLowerCase().includes(q);
+        it.style.display = show ? '' : 'none';
+        if (show) any = true;
+      });
+      if (q && any) ch.classList.remove('collapsed');
+      ch.style.display = (!q || any || ch.querySelector('.px-chapter-hdr').textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  }
+
+  /* ══ FINANCE 2-COLUMN ENGINE ══ */
+  // Map article ID → source part-body selector
+  var FN_MAP = {
+    'fn-t1-p1': '#f-t1-p1 > .part-body',
+    'fn-t1-p2': '#f-t1-p2 > .part-body',
+    'fn-t1-p3': '#f-t1-p3 > .part-body',
+    'fn-t1-p4': '#f-t1-p4 > .part-body',
+    'fn-t2-p1': '#f-t2-p1 > .part-body',
+    'fn-t2-p2': '#f-t2-p2 > .part-body',
+    'fn-t2-p3': '#f-t2-p3 > .part-body',
+    'fn-t2-p4': '#f-t2-p4 > .part-body',
+    'fn-t2-p5': '#f-t2-p5 > .part-body',
+    'fn-t3-p1': '#f-t3-p1 > .part-body',
+    'fn-t3-p2': '#f-t3-p2 > .part-body',
+    'fn-t3-p3': '#f-t3-p3 > .part-body',
+    'fn-t3-p4': '#f-t3-p4 > .part-body',
+  };
+  var FN_CONTENT_IDS = {
+    'fn-t1-p1': 'finance-thang1-p1-content',
+    'fn-t1-p2': 'finance-thang1-p2-content',
+    'fn-t1-p3': 'finance-thang1-p3-content',
+    'fn-t1-p4': 'finance-thang1-p4-content',
+    'fn-t2-p1': 'finance-thang2-p1-content',
+    'fn-t2-p2': 'finance-thang2-p2-content',
+    'fn-t2-p3': 'finance-thang2-p3-content',
+    'fn-t2-p4': 'finance-thang2-p4-content',
+    'fn-t2-p5': 'finance-thang2-p5-content',
+    'fn-t3-p1': 'finance-thang3-p1-content',
+    'fn-t3-p2': 'finance-thang3-p2-content',
+    'fn-t3-p3': 'finance-thang3-p3-content',
+    'fn-t3-p4': 'finance-thang3-p4-content',
+  };
+
+  function fnBuildContent() {
+    var src = document.getElementById('fn-source-content');
+    if (!src) return;
+    Object.keys(FN_MAP).forEach(function(id) {
+      var srcEl = src.querySelector(FN_MAP[id]);
+      var dstEl = document.getElementById(FN_CONTENT_IDS[id]);
+      if (srcEl && dstEl && dstEl.innerHTML.trim() === '') {
+        dstEl.innerHTML = srcEl.innerHTML;
+      }
+    });
+  }
+
+  var _fnCurrent = 'fn-t1-p1';
+
+  function fnShowArticle(id) {
+    // Hide all fn-articles
+    document.querySelectorAll('#fnContent .fn-article').forEach(function(a) {
+      a.style.display = 'none';
+    });
+    // Clear active items
+    document.querySelectorAll('#fnToc .fn-item, #fnToc .fn-part-hdr').forEach(function(el) {
+      el.classList.remove('active');
+    });
+    var article = document.getElementById('fna-' + id);
+    if (article) {
+      article.style.display = 'block';
+      window.scrollTo({ top: document.getElementById('fnContent').offsetTop - 60, behavior: 'smooth' });
+    }
+    // Highlight sidebar
+    document.querySelectorAll('#fnToc .fn-item, #fnToc .fn-part-hdr').forEach(function(el) {
+      var oc = el.getAttribute('onclick') || '';
+      if (oc.indexOf("'" + id + "'") !== -1) el.classList.add('active');
+    });
+    _fnCurrent = id;
+    // Build content if not yet done
+    if (!window._fnBuilt) { fnBuildContent(); window._fnBuilt = true; }
+  }
+
+  function fnToggleMonth(num) {
+    var m = document.getElementById('fnm-' + num);
+    if (m) m.classList.toggle('collapsed');
+  }
+
+  function fnTogglePart(month, part) {
+    var p = document.getElementById('fnp-' + month + '-' + part);
+    if (p) {
+      p.classList.remove('collapsed');
+      // Collapse siblings
+      var siblings = p.parentElement.querySelectorAll('.fn-part');
+      siblings.forEach(function(s) { if (s !== p) s.classList.add('collapsed'); });
+    }
+  }
+
+  function fnSearch(q) {
+    q = q.trim().toLowerCase();
+    document.querySelectorAll('#fnToc .fn-month').forEach(function(m) {
+      var items = m.querySelectorAll('.fn-item, .fn-part-hdr');
+      var any = false;
+      items.forEach(function(it) {
+        var t = it.textContent.toLowerCase();
+        it.style.display = (!q || t.includes(q)) ? '' : 'none';
+        if (!q || t.includes(q)) any = true;
+      });
+      if (q && any) m.classList.remove('collapsed');
+    });
+  }
+
+  // Init Finance on load
+  document.addEventListener('DOMContentLoaded', function() {
+    pxShowArticle('1-1');
+    fnBuildContent();
+    fnShowArticle('fn-t1-p1');
+  });
+  function toggleMonth(id) { document.getElementById(id).classList.toggle('open'); }
+  function togglePart(id)  { document.getElementById(id).classList.toggle('open'); }
+  function toggleWeek(id)  { document.getElementById(id).classList.toggle('open'); }
+  function toggleToc(id)   { document.getElementById(id).classList.toggle('open'); }
+
+  /* ══ PROXMOX 2-COLUMN ENGINE ══ */
+  var _pxCurrent = '1-1';
+
+  function pxShowArticle(id) {
+    // Hide all articles
+    document.querySelectorAll('#pxContent .px-article').forEach(function(a) {
+      a.style.display = 'none';
+    });
+    // Clear all active items
+    document.querySelectorAll('#pxToc .px-item').forEach(function(i) {
+      i.classList.remove('active');
+      var dot = i.querySelector('.px-dot, .px-soon-dot');
+    });
+
+    var article = document.getElementById('pxa-' + id);
+    var empty   = document.getElementById('pxa-empty');
+
+    if (article) {
+      article.style.display = 'block';
+      empty.style.display = 'none';
+      // scroll to top of page
+      window.scrollTo({ top: document.getElementById('pxContent').offsetTop - 60, behavior: 'smooth' });
+    } else {
+      empty.style.display = 'flex';
+    }
+
+    // Highlight active sidebar item — find item whose onclick contains this id
+    document.querySelectorAll('#pxToc .px-item').forEach(function(el) {
+      var oc = el.getAttribute('onclick') || '';
+      if (oc.indexOf("'" + id + "'") !== -1) {
+        el.classList.add('active');
+      }
+    });
+    _pxCurrent = id;
+  }
+
+  function pxToggleChapter(num) {
+    var ch = document.getElementById('pxch-' + num);
+    if (!ch) return;
+    ch.classList.toggle('collapsed');
+    // Highlight chapter header
+    document.querySelectorAll('#pxToc .px-chapter-hdr').forEach(function(h) { h.classList.remove('active'); });
+    if (!ch.classList.contains('collapsed')) {
+      ch.querySelector('.px-chapter-hdr').classList.add('active');
+    }
+  }
+
+  function pxSearch(q) {
+    q = q.trim().toLowerCase();
+    document.querySelectorAll('#pxToc .px-chapter').forEach(function(ch) {
+      var items = ch.querySelectorAll('.px-item');
+      var anyVisible = false;
+      items.forEach(function(it) {
+        var t = it.textContent.toLowerCase();
+        if (!q || t.includes(q)) {
+          it.style.display = '';
+          anyVisible = true;
+        } else {
+          it.style.display = 'none';
+        }
+      });
+      if (q && anyVisible) ch.classList.remove('collapsed');
+      ch.style.display = (!q || anyVisible || ch.querySelector('.px-chapter-hdr').textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  }
+
+  // Init: show article 1-1 on load
+  document.addEventListener('DOMContentLoaded', function() {
+    pxShowArticle('1-1');
+  });
+
+  function pxCopy(btn) {
+    var code = btn.closest('.px-code-block').querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(function() {
+      btn.textContent = 'Copied!';
+      setTimeout(function() { btn.textContent = 'Copy'; }, 1800);
+    });
+  }
+
+  /* ══ MINDMAP DATA (từ KEHOACH.xmind) ══ */
+  const MM_DATA = {"title":"Kế hoạch - Quản trị hệ thống","href":"","children":[{"title":"Vcenter, ESXi","href":"","children":[{"title":"Network","href":"","children":[{"title":"Trunk, LACP mode trunk","href":"","children":[{"title":"esxcli network vswitch standard portgroup policy failover set -p \"Management Network\" -l iphash","href":"","children":[]}]},{"title":"Card 10GB Mellanox","href":"","children":[{"title":"-allow_psid_change burn","href":"","children":[]}]}]},{"title":"VSAN","href":"","children":[{"title":"Thông số VSAN","href":"","children":[{"title":"SSD: vi /etc/rc.local.d/local.sh → vsish -e set /config/LSOM/intOpts/lsomSsdResyncCongestionLowLimit 5","href":"","children":[]},{"title":"Kiểm tra: vsish -e get /config/LSOM/intOpts/lsomSsdResyncCongestionLowLimit","href":"","children":[]}]},{"title":"Remove disk VSAN","href":"https://knowledge.broadcom.com/external/article/315532/how-to-manually-remove-and-recreate-a-vs.html","children":[{"title":"esxcli vsan cluster leave","href":"","children":[]}]}]},{"title":"DVS, MGT","href":"","children":[]},{"title":"NSX","href":"","children":[{"title":"Unexpected inconsistency (tham khảo)","href":"https://www.techcrumble.net/2017/10/vmware-nsx-unexpected-inconsistency-run-fack-manually/","children":[]},{"title":"Setup, configure, NAT, remote, GW","href":"","children":[]}]},{"title":"Proxy Console","href":"","children":[]},{"title":"Troubleshoot","href":"","children":[{"title":"Unable to push signed certificate to host","href":"","children":[{"title":"Link fix","href":"https://community.broadcom.com/vmware-cloud-foundation/discussion/cannot-add-esxi-67-hosts-to-cluster-a-general-system-error-occurred-unable-to-push-ca-certificates-and-crls-to-host","children":[]}]},{"title":"WinSCP SFTP packet too large","href":"","children":[{"title":"Link fix: mikewire.com/2024/08/12/how-to-fix-winscp-sftp-packet-error","href":"https://mikewire.com/2024/08/12/how-to-fix-winscp-sftp-packet-error/","children":[]}]},{"title":"Cài file VIB trên ESXi","href":"","children":[{"title":"esxcli software vib install -v /path --no-sig-check","href":"","children":[]},{"title":"esxcli software vib remove -n <vendor vib name> -f","href":"","children":[]}]},{"title":"esxcfg-vmknic -l: kiểm tra IP, MTU, MAC, interface, port vmknic trên VSAN","href":"","children":[]},{"title":"Update vCenter: software-packages unstage","href":"","children":[]},{"title":"FORMAT DISK: UNKNOWN – không tạo được datastore","href":"","children":[{"title":"partedUtil setptbl \"/vmfs/devices/disks/naa.xxx\" msdos","href":"","children":[]}]},{"title":"Certificate not valid yet","href":"https://knowledge.broadcom.com/external/article/415478/the-certificate-assigned-to-this-host-is.html","children":[]}]},{"title":"Mount Storage","href":"","children":[]},{"title":"Link tải ISO","href":"https://vmpatch.com/vcenter","children":[{"title":"Hiren Boot","href":"https://gist.github.com/SMUsamaShah/301994b39334ac2515224b92afb72403","children":[]}]},{"title":"Command","href":"","children":[{"title":"Check port MGT, 10GB","href":"","children":[{"title":"vim-cmd hostsvc/net/query_networkhint | grep -E \"devId|portId\"","href":"","children":[]}]},{"title":"Check ping MTU","href":"","children":[{"title":"vmkping -I vmk(x) -d -s 8972 IP","href":"","children":[]}]}]},{"title":"NTP: ntp-hn.longvan.net, ntp-hcm.longvan.net, 0.sg.pool.ntp.org","href":"","children":[]},{"title":"SSH vCenter: gõ 'shell' → Enter → 'exit' → Enter","href":"","children":[]},{"title":"BACKUP VM: VEEAM","href":"https://download2.veeam.com/VBR/v12/VeeamBackup&Replication_12.3.2.3617_20250610.iso","children":[]},{"title":"Restore config ESXi","href":"","children":[]},{"title":"RENEW SSL vCenter + PSC","href":"","children":[{"title":"interpip.es/virtualisation/vcsa-user-name-and-password-are-required","href":"https://interpip.es/virtualisation/vcsa-user-name-and-password-are-required/","children":[{"title":"jasonstreet.com/?p=634","href":"https://www.jasonstreet.com/?p=634","children":[]}]}]},{"title":"Migrate VM giữa 2 vCenter","href":"https://www.isjw.uk/post/vmware/the-input-arguments-had-entities-that-did-not-belong-to-the-same-datacenter/","children":[]},{"title":"ESXi shell commands (nakivo.com)","href":"https://www.nakivo.com/blog/most-useful-esxcli-esxi-shell-commands-vmware-environment/","children":[]},{"title":"Product Interoperability Matrix","href":"https://interopmatrix.broadcom.com/Interoperability","children":[{"title":"Upgrade matrix","href":"https://interopmatrix.broadcom.com/Upgrade?productId=1&isHidePatch=false&isHideLegacyReleases=false","children":[]}]}]},{"title":"pfSense","href":"","children":[{"title":"Script NAT port trên FW","href":"","children":[{"title":"Diagnostics > Execute PHP Commands → Execute (NAT any)","href":"","children":[]},{"title":"global $config; $wan_interface = \"wan\"; $start_port = 2002; ...","href":"","children":[]}]},{"title":"Setup, configure","href":"","children":[]}]},{"title":"Proxmox","href":"","children":[{"title":"Network","href":"","children":[]},{"title":"Cluster","href":"","children":[{"title":"Đổi pass VM: qm guest passwd <vmid> <username>","href":"","children":[]},{"title":"cat /etc/pve/nodes/pve-core/qemu-server/*.conf | grep tag | uniq","href":"","children":[]}]},{"title":"OSD, CEPH","href":"","children":[{"title":"Ceph Cluster & Public Cluster dùng 2 subnet riêng. MON Server dùng SSD Enterprise ≥100G","href":"","children":[]},{"title":"DELETE POOLS OSD: ceph osd pool delete POOL POOL --yes-i-really-really-mean-it","href":"","children":[]}]},{"title":"ZFS, NFS","href":"","children":[{"title":"Thay thế disk lỗi trong ZFS POOL: zpool replace POOL <old_disk> <new_disk>","href":"","children":[]}]},{"title":"IMPORT VM","href":"","children":[]},{"title":"IMPORT ESXI","href":"","children":[]},{"title":"PROXMOX BACKUP SERVER","href":"","children":[]},{"title":"Command","href":"","children":[{"title":"check S/N disk: lsblk -dpo NAME,SIZE,MODEL,SERIAL,WWN,TRAN","href":"","children":[]}]},{"title":"Lỗi join node vào cluster (already has VMs)","href":"","children":[{"title":"mv /etc/pve/qemu-server/*.conf /root/  (chạy trên node đang có VM)","href":"","children":[]}]},{"title":"Delete partition disk","href":"https://www.diy-viking.com/proxmox-disk-partition-has-a-holder/","children":[]},{"title":"Troubleshoot","href":"","children":[{"title":"Rename proxmox host","href":"","children":[{"title":"Sửa: /etc/hosts, /etc/hostname → hostnamectl set-hostname <tên mới>","href":"","children":[]}]}]}]},{"title":"Server","href":"","children":[{"title":"Các dòng server: HP, LENOVO, DELL, QUANTA...","href":"","children":[]},{"title":"Update card 10GB Mellanox (allow_psid_change)","href":"https://projects.longvan.net/projects/lvss/wiki/09-update-firmware-card-ethernet-mellanox-tren-esxi","children":[]},{"title":"Flash card RAID (LSI 9211-8i IT mode)","href":"","children":[{"title":"Hướng dẫn flash","href":"https://www.stewright.me/tutorial-flash-lsi-9211-8i-with-it-firmware-for-truenas/","children":[]},{"title":"Card IT download","href":"https://www.broadcom.com/support/download-search?pg=Storage+Adapters,+Controllers,+and+ICs&pf=Storage+Adapters,+Controllers,+and+ICs&pn=SAS+9210-8i+Host+Bus+Adapter&pa=&po=&dk=&pl=&l=true","children":[]},{"title":"Boot flash guide","href":"https://github.com/sjwright1986/lsi-9211-8i-it-mode","children":[]}]},{"title":"ILO LICENSE","href":"https://unixonline.ir/hpe-ilo-license-activation-keys/","children":[]}]},{"title":"Template OS","href":"","children":[{"title":"License OS Windows","href":"","children":[]},{"title":"Crack Office 365","href":"https://massgrave.dev/","children":[]},{"title":"Reset pass Debian","href":"https://utho.com/docs/linux/debian/how-to-reset-debian-root-password/","children":[]},{"title":"Ubuntu 20/22","href":"","children":[{"title":"Allow SSH: ufw allow 22/tcp","href":"","children":[]},{"title":"Install VMware Tools","href":"https://www.liquidweb.com/blog/how-to-install-vmware-tools-ubuntu/","children":[]},{"title":"Disable AppArmor (Selinux Ubuntu): systemctl stop/disable apparmor → apt remove apparmor","href":"","children":[]},{"title":"Config NTP Client: nano /etc/systemd/timesyncd.conf → NTP=ntp-hcm.longvan.net","href":"","children":[]},{"title":"Disable user: sudo usermod -L username","href":"","children":[]},{"title":"Script reset password (vmware-tools poweron)","href":"","children":[]},{"title":"Xóa lịch sử: history -c && history -w && exit","href":"","children":[]},{"title":"Tạo pass root: PermitRootLogin yes → restart ssh","href":"","children":[]},{"title":"UP/DOWN port: ip link set eth1 up / down","href":"","children":[]},{"title":"Cấp quyền file: chmod +x \"file\"","href":"","children":[]}]},{"title":"OS Windows Server","href":"","children":[{"title":"Config NTP","href":"https://www.server-world.info/en/note?os=Windows_Server_2022&p=ntp&f=2","children":[]},{"title":"Access Remote: Local Security Policy → Account Lockout Threshold = 0","href":"","children":[]},{"title":"net user Administrator /ACTIVE:YES","href":"","children":[]}]}]}]};
+
+  /* ══ RENDER ENGINE ══ */
+  function isCmd(t) {
+    return /^(esxcli|vim-cmd|vmkping|vsish|partedUtil|qm |ceph |zpool |lsblk|cat |mv |nano |sudo |ip link|chmod|history|hostnamectl|systemctl|ufw |net |cd |echo )/.test(t.trim());
+  }
+  function isUrl(t) { return /^https?:\/\//.test(t.trim()); }
+
+  function buildNode(data, level) {
+    if (!data.title && !data.href) return null;
+    const div = document.createElement('div');
+    div.className = 'mm-node' + (level > 0 ? ' collapsed' : '');
+    div.dataset.title = data.title.toLowerCase();
+
+    const label = document.createElement('div');
+    const lvlClass = 'mm-l' + Math.min(level, 4);
+    label.className = 'mm-label ' + lvlClass;
+    if (isUrl(data.title) || data.href) label.classList.add('mm-link');
+    if (isCmd(data.title)) label.classList.add('mm-cmd');
+
+    if (data.children && data.children.length) {
+      const chev = document.createElement('span');
+      chev.className = 'mm-chevron';
+      chev.textContent = '▼';
+      label.appendChild(chev);
+    }
+
+    const txt = document.createElement('span');
+    const displayTitle = data.title.length > 120 ? data.title.slice(0,117)+'…' : data.title;
+    txt.textContent = displayTitle;
+    label.appendChild(txt);
+
+    const linkTarget = data.href || (isUrl(data.title) ? data.title.trim() : null);
+    if (linkTarget) {
+      label.style.cursor = 'pointer';
+      label.addEventListener('click', function(e) {
+        if (e.target === label || e.target === txt) {
+          if (data.children && data.children.length) { toggleMM(div); }
+          window.open(linkTarget, '_blank');
+          e.stopPropagation();
+        }
+      });
+    } else {
+      label.addEventListener('click', function(e) {
+        if (data.children && data.children.length) toggleMM(div);
+        e.stopPropagation();
+      });
+    }
+
+    div.appendChild(label);
+
+    if (data.children && data.children.length) {
+      const children = document.createElement('div');
+      children.className = 'mm-children';
+      data.children.forEach(function(child) {
+        const childNode = buildNode(child, level + 1);
+        if (childNode) children.appendChild(childNode);
+      });
+      div.appendChild(children);
+    }
+    return div;
+  }
+
+  function toggleMM(node) { node.classList.toggle('collapsed'); }
+
+  function buildMindmap() {
+    const root = document.getElementById('mmRoot');
+    root.innerHTML = '';
+    const node = buildNode(MM_DATA, 0);
+    if (node) { node.classList.remove('collapsed'); root.appendChild(node); }
+  }
+
+  function mmToggleAll(expand) {
+    document.querySelectorAll('#mmRoot .mm-node').forEach(function(n) {
+      if (expand) n.classList.remove('collapsed');
+      else if (n !== document.querySelector('#mmRoot > .mm-node')) n.classList.add('collapsed');
+    });
+  }
+
+  function mmSearch(query) {
+    const q = query.trim().toLowerCase();
+    document.querySelectorAll('#mmRoot .mm-node').forEach(function(n) {
+      n.classList.remove('mm-hidden','mm-highlight');
+    });
+    if (!q) return;
+    document.querySelectorAll('#mmRoot .mm-node').forEach(function(n) {
+      const t = (n.dataset.title || '');
+      if (t.includes(q)) {
+        n.classList.add('mm-highlight');
+        // expand parents
+        let p = n.parentElement;
+        while (p && p.id !== 'mmRoot') {
+          if (p.classList.contains('mm-node')) p.classList.remove('collapsed');
+          p = p.parentElement;
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
